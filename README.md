@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/assets/hero.png" alt="iOS 26.5.2 Root-Exploit Research — iPhone 11, A13 Bionic, CVE-2026-43689, CVSS 7.8, CWE-862" width="100%"/>
+<img src="docs/assets/hero.png" alt="rev0ke — the revoke() jailbreak for iPhone 11 (A13 Bionic) on iOS 26.5.2, CVE-2026-43689, CVSS 7.8, CWE-862" width="100%"/>
 
-# iOS 26.5.2 Root-Exploit Research
+# rev0ke
 
-**A from-first-principles static analysis of CVE-2026-43689 on iPhone 11 (A13 Bionic), building a complete root exploit chain — decompiled, binary-diffed, and Evidence-backed — with a ready-to-deploy PoC.**
+**The `revoke()` jailbreak — a from-first-principles static analysis of CVE-2026-43689 on iPhone 11 (A13 Bionic), building a complete root exploit chain — decompiled, binary-diffed, and Evidence-backed — with a ready-to-deploy PoC.**
 
 [![Target](https://img.shields.io/badge/target-iPhone12,1_·_iOS_26.5.2_23F84-22d3ee)](https://support.apple.com/en-us/149041)
 [![CVE](https://img.shields.io/badge/CVE-2026-43689-CVSS_7.8-fb7185)](https://nvd.nist.gov/vuln/detail/CVE-2026-43689)
@@ -17,6 +17,8 @@
 ---
 
 ## What this repo is
+
+> **rev0ke** — named after the `revoke()` syscall (#56) that the entire chain hinges on. Apple locked the door in iOS 26.7; rev0ke walks through it on 26.5.2.
 
 Apple's security bulletin for iOS 26.7 says, in one sentence:
 

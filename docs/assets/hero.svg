@@ -18,8 +18,8 @@
   <rect x="0" y="0" width="1200" height="3" fill="url(#glow)"/>
 
   <!-- title block (top, full width — nothing else lives up here) -->
-  <text x="185" y="72" fill="#f8fafc" font-size="31" font-weight="bold">iOS 26.5.2 Root-Exploit Research</text>
-  <text x="185" y="103" fill="#94a3b8" font-size="14">iPhone 11 · iPhone12,1 · iOS 26.5.2 (23F84) · A13/t8030 · xnu-12377.122.8</text>
+  <text x="185" y="80" fill="#f8fafc" font-size="46" font-weight="bold">rev<tspan fill="#22d3ee">0</tspan>ke</text>
+  <text x="185" y="110" fill="#94a3b8" font-size="14">the revoke() jailbreak · iPhone 11 (A13/t8030) · iOS 26.5.2 (23F84) · xnu-12377.122.8</text>
 
   <!-- device chip icon (left column, vertically centered) -->
   <g transform="translate(50, 150)">
