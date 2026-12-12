@@ -1,0 +1,12 @@
+# Large source artifacts (downloaded / extracted)
+*.ipsw
+d2877e3ffdf3181f815cf54f8fb1202200b80085.zip
+extracted/
+extracted_267/
+kexts_25/
+kexts_267/
+
+# OS / editor noise
+.DS_Store
+*.swp
+*~
