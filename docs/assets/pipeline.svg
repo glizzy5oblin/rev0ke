@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">
+  <defs>
+    <pattern id="grid4" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+    </pattern>
+    <marker id="arrowS" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M 0 0 L 10 4 L 0 8 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="420" fill="#020617"/>
+  <rect width="1200" height="420" fill="url(#grid4)"/>
+
+  <text x="600" y="44" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="bold">RESEARCH PIPELINE — IPSW TO EVIDENCE</text>
+  <text x="600" y="68" text-anchor="middle" fill="#64748b" font-size="12">every claim in this repo traces back through this chain of artifacts</text>
+
+  <!-- pipeline stages -->
+  <g font-size="11">
+    <!-- stage 1 -->
+    <rect x="40" y="110" width="200" height="90" rx="6" fill="#0f172a"/>
+    <rect x="40" y="110" width="200" height="90" rx="6" fill="rgba(30,41,59,0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="140" y="138" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="bold">IPSW + OTA ZIP</text>
+    <text x="140" y="160" text-anchor="middle" fill="#94a3b8" font-size="10">iPhone12,1_26.5.2_23F84</text>
+    <text x="140" y="178" text-anchor="middle" fill="#94a3b8" font-size="10">iOS 26.7 (23H24) comparison</text>
+
+    <line x1="240" y1="155" x2="278" y2="155" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowS)"/>
+
+    <!-- stage 2 -->
+    <rect x="280" y="110" width="200" height="90" rx="6" fill="#0f172a"/>
+    <rect x="280" y="110" width="200" height="90" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="380" y="138" text-anchor="middle" fill="#22d3ee" font-size="12" font-weight="bold">ipsw CLI v3.1.761</text>
+    <text x="380" y="160" text-anchor="middle" fill="#67e8f9" font-size="10">kernelcache extract</text>
+    <text x="380" y="178" text-anchor="middle" fill="#67e8f9" font-size="10">DSC · mach_traps · symbols</text>
+
+    <line x1="480" y1="155" x2="518" y2="155" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowS)"/>
+
+    <!-- stage 3 -->
+    <rect x="520" y="110" width="200" height="90" rx="6" fill="#0f172a"/>
+    <rect x="520" y="110" width="200" height="90" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="620" y="138" text-anchor="middle" fill="#34d399" font-size="12" font-weight="bold">apfs-fuse rootfs</text>
+    <text x="620" y="160" text-anchor="middle" fill="#6ee7b7" font-size="10">WKMS .aea decrypt (pure Go)</text>
+    <text x="620" y="178" text-anchor="middle" fill="#6ee7b7" font-size="10">240 KEXTs extracted per build</text>
+
+    <line x1="720" y1="155" x2="758" y2="155" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowS)"/>
+
+    <!-- stage 4 -->
+    <rect x="760" y="110" width="200" height="90" rx="6" fill="#0f172a"/>
+    <rect x="760" y="110" width="200" height="90" rx="6" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="860" y="138" text-anchor="middle" fill="#a78bfa" font-size="12" font-weight="bold">binary diff</text>
+    <text x="860" y="160" text-anchor="middle" fill="#c4b5fd" font-size="10">segment-level 26.5.2 vs 26.7</text>
+    <text x="860" y="178" text-anchor="middle" fill="#c4b5fd" font-size="10">+24 B sandbox kext delta</text>
+
+    <line x1="960" y1="155" x2="998" y2="155" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowS)"/>
+
+    <!-- stage 5 -->
+    <rect x="1000" y="110" width="170" height="90" rx="6" fill="#0f172a"/>
+    <rect x="1000" y="110" width="170" height="90" rx="6" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.5"/>
+    <text x="1085" y="138" text-anchor="middle" fill="#fb7185" font-size="12" font-weight="bold">REA + Ghidra</text>
+    <text x="1085" y="160" text-anchor="middle" fill="#fda4af" font-size="10">decompile · xrefs</text>
+    <text x="1085" y="178" text-anchor="middle" fill="#fda4af" font-size="10">Evidence records</text>
+  </g>
+
+  <!-- feedback loop annotation -->
+  <path d="M 1085 200 L 1085 250 L 140 250 L 140 200" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="612" y="242" text-anchor="middle" fill="#fbbf24" font-size="11">XNU source fragments cross-check every decompiled path (vfs_syscalls.c · mac_vfs.c · mac_policy.h)</text>
+
+  <!-- bottom: evidence output -->
+  <g transform="translate(300, 290)">
+    <rect x="0" y="0" width="600" height="90" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+    <text x="300" y="28" text-anchor="middle" fill="#34d399" font-size="13" font-weight="bold">OUTPUT — evidence/ (6 canonical Ghidra records)</text>
+    <text x="300" y="52" text-anchor="middle" fill="#6ee7b7" font-size="11">gated fn 26.5.2 + 26.7 · revoke syscall #56 · MAC check</text>
+    <text x="300" y="72" text-anchor="middle" fill="#6ee7b7" font-size="11">revoke VNOP dispatch · xrefs on gated function</text>
+  </g>
+
+  <text x="600" y="404" text-anchor="middle" fill="#475569" font-size="11">static research only — no device required until the final on-device verification step</text>
+</svg>

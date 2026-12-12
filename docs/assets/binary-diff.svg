@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">
+  <defs>
+    <pattern id="grid3" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+    </pattern>
+    <marker id="arrowW" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M 0 0 L 10 4 L 0 8 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="#020617"/>
+  <rect width="1200" height="600" fill="url(#grid3)"/>
+
+  <text x="600" y="44" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="bold">BINARY DIFF — com.apple.security.sandbox</text>
+  <text x="600" y="68" text-anchor="middle" fill="#64748b" font-size="12">iOS 26.5.2 (23F84) vs iOS 26.7 (23H24) · the entire surgical change</text>
+
+  <!-- kext size comparison bars -->
+  <g transform="translate(80, 106)">
+    <text x="0" y="0" fill="#94a3b8" font-size="13">file size (bytes)</text>
+
+    <text x="0" y="34" fill="#fb7185" font-size="12">26.5.2</text>
+    <rect x="90" y="20" width="560" height="22" rx="4" fill="#0f172a" stroke="#fb7185" stroke-width="1.5"/>
+    <rect x="90" y="20" width="559.7" height="22" rx="4" fill="rgba(136,19,55,0.35)"/>
+    <text x="662" y="36" fill="#fda4af" font-size="12">2,231,632</text>
+
+    <text x="0" y="74" fill="#34d399" font-size="12">26.7</text>
+    <rect x="90" y="60" width="560" height="22" rx="4" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+    <rect x="90" y="60" width="560" height="22" rx="4" fill="rgba(6,78,59,0.35)"/>
+    <text x="662" y="76" fill="#6ee7b7" font-size="12">2,231,656</text>
+
+    <!-- delta callout -->
+    <line x1="650" y1="52" x2="650" y2="92" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="672" y="110" fill="#fbbf24" font-size="13" font-weight="bold">+24 bytes total</text>
+  </g>
+
+  <!-- auth_got slot comparison -->
+  <g transform="translate(80, 250)">
+    <text x="0" y="0" fill="#94a3b8" font-size="13">__auth_got — authenticated import slots</text>
+
+    <text x="0" y="34" fill="#fb7185" font-size="12">26.5.2</text>
+    <g>
+      <rect x="90" y="20" width="8" height="22" fill="#334155"/><rect x="100" y="20" width="8" height="22" fill="#334155"/><rect x="110" y="20" width="8" height="22" fill="#334155"/><rect x="120" y="20" width="8" height="22" fill="#334155"/><rect x="130" y="20" width="8" height="22" fill="#334155"/><rect x="140" y="20" width="8" height="22" fill="#334155"/><rect x="150" y="20" width="8" height="22" fill="#334155"/><rect x="160" y="20" width="8" height="22" fill="#334155"/><rect x="170" y="20" width="8" height="22" fill="#334155"/><rect x="180" y="20" width="8" height="22" fill="#334155"/>
+      <text x="198" y="36" fill="#64748b" font-size="11">… ×271</text>
+      <rect x="252" y="20" width="8" height="22" fill="#334155"/><rect x="262" y="20" width="8" height="22" fill="#334155"/><rect x="272" y="20" width="8" height="22" fill="#334155"/>
+      <text x="292" y="36" fill="#fda4af" font-size="11">size 0x878</text>
+    </g>
+
+    <text x="0" y="74" fill="#34d399" font-size="12">26.7</text>
+    <g>
+      <rect x="90" y="60" width="8" height="22" fill="#334155"/><rect x="100" y="60" width="8" height="22" fill="#334155"/><rect x="110" y="60" width="8" height="22" fill="#334155"/><rect x="120" y="60" width="8" height="22" fill="#334155"/><rect x="130" y="60" width="8" height="22" fill="#334155"/><rect x="140" y="60" width="8" height="22" fill="#334155"/><rect x="150" y="60" width="8" height="22" fill="#334155"/><rect x="160" y="60" width="8" height="22" fill="#334155"/><rect x="170" y="60" width="8" height="22" fill="#334155"/><rect x="180" y="60" width="8" height="22" fill="#334155"/>
+      <text x="198" y="76" fill="#64748b" font-size="11">… ×271 identical (rebase-only diffs)</text>
+      <rect x="392" y="60" width="8" height="22" fill="#fbbf24"/><rect x="402" y="60" width="8" height="22" fill="#fbbf24"/><rect x="412" y="60" width="8" height="22" fill="#fbbf24"/>
+      <text x="432" y="76" fill="#fbbf24" font-size="11" font-weight="bold">+3 NEW slots</text>
+      <text x="432" y="94" fill="#92400e" font-size="10">@ offsets 0x878 / 0x880 / 0x888</text>
+      <text x="90" y="100" fill="#6ee7b7" font-size="11">size 0x890 (274 slots) — the +24 bytes = 3 × 8</text>
+    </g>
+  </g>
+
+  <!-- new strings panel -->
+  <g transform="translate(700, 250)">
+    <rect x="0" y="0" width="420" height="128" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="16" y="26" fill="#fbbf24" font-size="12" font-weight="bold">+2 STRINGS IN 26.7 ONLY</text>
+    <text x="16" y="54" fill="#fcd34d" font-size="11">"com.apple.private.security.revoke"</text>
+    <text x="16" y="72" fill="#92400e" font-size="10">va 0xfffffff007a21531 · fileoff 0x1cf101</text>
+    <text x="16" y="98" fill="#fcd34d" font-size="11">"%s[%d] revoked access to %s"</text>
+    <text x="16" y="116" fill="#92400e" font-size="10">va 0xfffffff007852cc2 · fileoff 0x892</text>
+  </g>
+
+  <!-- reconciliation note -->
+  <g transform="translate(80, 396)">
+    <rect x="0" y="0" width="1040" height="46" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="16" y="20" fill="#64748b" font-size="10">// WHY THE FILE ONLY GREW +24 WHEN THE GATED FUNCTION GREW +64</text>
+    <text x="16" y="38" fill="#94a3b8" font-size="10">code growth (+64 B fn · +524 B __text) absorbed by __TEXT_EXEC slack (filesize stays 0x3c000); only __auth_got grew the file.</text>
+  </g>
+
+  <!-- gated function comparison -->
+  <g transform="translate(80, 462)">
+    <rect x="0" y="0" width="500" height="110" rx="8" fill="#0f172a" stroke="#fb7185" stroke-width="1.5"/>
+    <text x="16" y="26" fill="#fb7185" font-size="12" font-weight="bold">FUN_fffffff009b2c6c4 — THE GATED FUNCTION</text>
+    <text x="16" y="52" fill="#fda4af" font-size="11">26.5.2: 292 bytes — no entitlement call</text>
+    <text x="16" y="72" fill="#fda4af" font-size="11">26.7:   356 bytes — calls entitlement checker</text>
+    <text x="16" y="94" fill="#fda4af" font-size="11">        func_fffffff008bb932c("…private.security.revoke")</text>
+
+    <line x1="520" y1="55" x2="560" y2="55" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrowW)"/>
+
+    <rect x="570" y="0" width="480" height="110" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+    <text x="586" y="26" fill="#34d399" font-size="12" font-weight="bold">CONCLUSION</text>
+    <text x="586" y="52" fill="#6ee7b7" font-size="11">CVE-2026-43689 = the missing gate. Apple's fix wording</text>
+    <text x="586" y="72" fill="#6ee7b7" font-size="11">("permissions issue … additional restrictions") matches</text>
+    <text x="586" y="92" fill="#6ee7b7" font-size="11">the +entitlement-check delta verbatim. CWE-862.</text>
+  </g>
+</svg>

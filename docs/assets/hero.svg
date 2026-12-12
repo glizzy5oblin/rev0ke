@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" font-family="JetBrains Mono, DejaVu Sans Mono, monospace">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+    </pattern>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fb7185" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="1200" height="350" fill="#020617"/>
+  <rect width="1200" height="350" fill="url(#grid)"/>
+
+  <!-- top accent line -->
+  <rect x="0" y="0" width="1200" height="3" fill="url(#glow)"/>
+
+  <!-- title block (top, full width — nothing else lives up here) -->
+  <text x="185" y="72" fill="#f8fafc" font-size="31" font-weight="bold">iOS 26.5.2 Root-Exploit Research</text>
+  <text x="185" y="103" fill="#94a3b8" font-size="14">iPhone 11 · iPhone12,1 · iOS 26.5.2 (23F84) · A13/t8030 · xnu-12377.122.8</text>
+
+  <!-- device chip icon (left column, vertically centered) -->
+  <g transform="translate(50, 150)">
+    <rect x="0" y="0" width="90" height="90" rx="12" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5"/>
+    <rect x="7" y="7" width="76" height="76" rx="8" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1"/>
+    <text x="45" y="40" text-anchor="middle" fill="#22d3ee" font-size="14" font-weight="bold">A13</text>
+    <text x="45" y="58" text-anchor="middle" fill="#67e8f9" font-size="9">BIONIC</text>
+    <text x="45" y="73" text-anchor="middle" fill="#67e8f9" font-size="8">t8030</text>
+    <!-- pin stubs -->
+    <line x1="-13" y1="22" x2="0" y2="22" stroke="#22d3ee" stroke-width="2"/>
+    <line x1="-13" y1="45" x2="0" y2="45" stroke="#22d3ee" stroke-width="2"/>
+    <line x1="-13" y1="68" x2="0" y2="68" stroke="#22d3ee" stroke-width="2"/>
+    <line x1="90" y1="22" x2="103" y2="22" stroke="#22d3ee" stroke-width="2"/>
+    <line x1="90" y1="45" x2="103" y2="45" stroke="#22d3ee" stroke-width="2"/>
+    <line x1="90" y1="68" x2="103" y2="68" stroke="#22d3ee" stroke-width="2"/>
+    <line x1="22" y1="-13" x2="22" y2="0" stroke="#22d3ee" stroke-width="2"/>
+    <line x1="45" y1="-13" x2="45" y2="0" stroke="#22d3ee" stroke-width="2"/>
+    <line x1="68" y1="-13" x2="68" y2="0" stroke="#22d3ee" stroke-width="2"/>
+    <line x1="22" y1="90" x2="22" y2="103" stroke="#22d3ee" stroke-width="2"/>
+    <line x1="45" y1="90" x2="45" y2="103" stroke="#22d3ee" stroke-width="2"/>
+    <line x1="68" y1="90" x2="68" y2="103" stroke="#22d3ee" stroke-width="2"/>
+  </g>
+
+  <!-- CVE badge (left column) -->
+  <g transform="translate(185, 128)">
+    <rect x="0" y="0" width="330" height="44" rx="8" fill="#0f172a" stroke="#fb7185" stroke-width="1.5"/>
+    <circle cx="24" cy="22" r="7" fill="#fb7185">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="44" y="28" fill="#fb7185" font-size="15" font-weight="bold">CVE-2026-43689</text>
+    <text x="192" y="28" fill="#fda4af" font-size="12">CVSS 7.8 · CWE-862</text>
+  </g>
+
+  <!-- status badges row (left column, below CVE badge) -->
+  <g transform="translate(185, 190)" font-size="11">
+    <rect x="0" y="0" width="172" height="34" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+    <text x="86" y="22" text-anchor="middle" fill="#34d399">✓ STATIC ANALYSIS DONE</text>
+
+    <rect x="184" y="0" width="172" height="34" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="270" y="22" text-anchor="middle" fill="#a78bfa">✓ PoC HARNESS READY</text>
+
+    <rect x="368" y="0" width="172" height="34" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="454" y="22" text-anchor="middle" fill="#fbbf24">◷ ON-DEVICE PENDING</text>
+  </g>
+
+  <!-- right side: the one-liner panel (x 760..1170, clear of everything left) -->
+  <g transform="translate(760, 122)">
+    <rect x="0" y="0" width="410" height="164" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#64748b" font-size="10">// THE ENTIRE BUG, IN ONE LINE</text>
+    <text x="18" y="60" fill="#e2e8f0" font-size="13">revoke("/dev/console");</text>
+    <text x="18" y="88" fill="#34d399" font-size="11">26.5.2 → returns 0 (no entitlement check)</text>
+    <text x="18" y="110" fill="#fb7185" font-size="11">26.7   → returns EPERM (gate added)</text>
+    <text x="18" y="142" fill="#64748b" font-size="10">pure authorization gap · no memory corruption</text>
+  </g>
+
+  <!-- bottom strip -->
+  <rect x="0" y="310" width="1200" height="40" fill="#0f172a"/>
+  <text x="600" y="335" text-anchor="middle" fill="#475569" font-size="12">REA 6.10.1 · Ghidra 12.2 headless · ipsw v3.1.761 · apfs-fuse · binary-diff methodology</text>
+</svg>
